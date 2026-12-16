@@ -148,6 +148,14 @@ input[type=number],input[type=text],input[type=date],select{width:100%;min-heigh
 .overlay .zh{font-size:16px;color:var(--muted);margin-top:16px}
 .overlay .hl{background:#FEF08A}
 
+.custom textarea{width:100%;min-height:84px;border:1px solid #CBD5E1;border-radius:10px;padding:10px 12px;font-size:16px;font-family:inherit;line-height:1.5;resize:vertical;color:var(--text)}
+.custom .jpbox{font-size:18px;font-weight:700;background:#FFFBEB}
+.status{font-size:14px;margin-top:6px;min-height:20px}
+.saved-item{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.saved-item:last-child{border-bottom:0}
+.saved-item .m{flex:1;min-width:0}
+.saved-item .m b{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.saved-item .m span{font-size:13px;color:var(--muted);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
 .toTop{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:90;width:44px;height:44px;border-radius:50%;
   background:var(--primary);color:#fff;border:0;font-size:20px;box-shadow:0 4px 12px rgba(15,76,129,.3);display:none;cursor:pointer}
@@ -201,10 +209,38 @@ input[type=number],input[type=text],input[type=date],select{width:100%;min-heigh
       <div class="actions" style="justify-content:flex-start">
         <button class="btn solid" data-show="taxiKyoto">🚕 京都飯店</button>
         <button class="btn solid" data-show="taxiOsaka">🚕 大阪飯店</button>
+        <button class="btn solid" data-show="taxiKiyomizu">🚕 清水寺</button>
         <button class="btn solid" data-show="noBeef">🚫 不吃牛肉</button>
         <button class="btn solid" data-show="askBeef">❓ 有牛肉嗎</button>
         <button class="btn solid" data-show="taxFree">🧾 免稅結帳</button>
       </div>
+    </div>
+
+    <div class="card custom">
+      <h3>✍️ 自訂出示卡（臨時翻譯）</h3>
+      <p class="muted">輸入中文 → 翻成日文 → 全螢幕給對方看。常用的可以存起來，下次直接點。</p>
+      <div class="chips" style="margin:6px 0 8px">
+        <button class="btn small" data-tpl="請載我們到：">🚕 搭計程車到…</button>
+        <button class="btn small" data-tpl="請問＿＿在哪裡？">📍 問路</button>
+        <button class="btn small" data-tpl="請問這附近有沒有＿＿？">🔎 找東西</button>
+        <button class="btn small" data-tpl="我們有 4 個人，請問現在可以入座嗎？">🍽️ 4 人入座</button>
+      </div>
+      <label for="cuZh">中文（最多 150 字）</label>
+      <textarea id="cuZh" maxlength="150" placeholder="例如：請載我們到伏見稻荷大社"></textarea>
+      <div class="actions" style="justify-content:flex-start">
+        <button class="btn solid" id="cuTrans">🔤 翻譯成日文</button>
+        <a class="btn" id="cuGoogle" href="https://translate.google.com/?sl=zh-TW&tl=ja&op=translate" target="_blank" rel="noopener noreferrer">用 Google 翻譯開啟</a>
+      </div>
+      <div class="status" id="cuStatus"></div>
+      <label for="cuJa" style="margin-top:6px">日文（可直接修改，或貼上 Google 翻譯的結果）</label>
+      <textarea id="cuJa" class="jpbox" maxlength="300" placeholder="翻譯結果會出現在這裡"></textarea>
+      <div class="actions">
+        <button class="btn" id="cuSave">💾 存成常用卡</button>
+        <button class="btn solid" id="cuShow">🖥️ 全螢幕出示</button>
+      </div>
+      <div class="callout warn" style="font-size:14px"><b>小提醒</b>翻譯用的是免費機器翻譯（MyMemory），文字會送到該服務，不要輸入護照號碼、電話等個資。機器翻譯可能不完全正確，地名建議貼上 Google Maps 上的日文名稱或地址。沒網路時無法翻譯，但已存的卡片照樣能出示。</div>
+      <h3 style="margin-top:12px">我的常用卡</h3>
+      <div id="cuList"></div>
     </div>
   </section>
 
@@ -362,7 +398,7 @@ var DAYS=[
  note:'清晨清水寺、換飯店日',
  key:'5:30 出發；11:00 前退房；京阪 Premium Car 當天買',
  stops:[
-  {t:'5:30',type:'traffic',title:'出發前往清水寺',body:'<p>計程車最快（4 人分攤划算），或搭首班巴士。</p><div class="callout warn"><b>清晨很冷</b>戴手套、帽子、貼暖暖包。</div>',map:'清水寺 京都'},
+  {t:'5:30',type:'traffic',title:'出發前往清水寺',body:'<p>計程車最快（4 人分攤划算），或搭首班巴士。</p><div class="callout warn"><b>清晨很冷</b>戴手套、帽子、貼暖暖包。</div>',map:'清水寺 京都',show:'taxiKiyomizu'},
   {t:'6:00',type:'spot',title:'清水寺（開門即入）',body:'<p>清水舞台、本堂、音羽之瀧。拜觀費 ¥500。清晨幾乎沒人，最好拍照。</p>',map:'清水寺 京都'},
   {t:'7:30',type:'spot',title:'二年坂・三年坂・八坂塔',body:'<p>店家還沒開，石板路很安靜。</p>',map:'八坂の塔 京都'},
   {t:'8:30',type:'spot',title:'八坂神社',body:'<p>之後搭計程車或巴士回京都站。</p>',map:'八坂神社 京都'},
@@ -433,6 +469,7 @@ var HOTELS=[
 var SHOW={
  taxiKyoto:'<div class="jp l">このホテルまで<br>お願いします。</div><div class="jp" style="margin-top:14px">アルアホテル京都</div><div class="jp l" style="font-size:22px;margin-top:8px">京都府京都市下京区<br>東洞院通七条下る<br>塩小路町518</div><div class="tel">☎ 075-371-0007</div><div class="zh">請載我們到這間飯店（ALA HOTEL KYOTO，京都站中央口附近）</div>',
  taxiOsaka:'<div class="jp l">このホテルまで<br>お願いします。</div><div class="jp" style="margin-top:14px">ホテル京阪<br>天満橋<span class="hl">駅前</span></div><div class="jp l" style="font-size:22px;margin-top:8px">大阪府大阪市中央区<br>天満橋京町2-13</div><div class="tel">☎ 06-6946-0321</div><div class="zh">請載我們到這間飯店（Hotel Keihan Tenmabashi <b>Ekimae</b>，天滿橋站旁）</div>',
+ taxiKiyomizu:'<div class="jp l">清水寺まで<br>お願いします。</div><div class="jp" style="margin-top:14px">清水寺<br><span style="font-size:22px">（きよみずでら）</span></div><div class="jp l" style="font-size:22px;margin-top:8px">京都府京都市東山区<br>清水1丁目294</div><div class="tel">☎ 075-551-1234</div><div class="zh">請載我們到清水寺。計程車可能停在坡道下方，下車後步行上坡。</div>',
  noBeef:'<div class="jp">牛肉は<br>食べられません。</div><div class="jp l" style="margin-top:16px">牛脂・牛だしも<br>使っていない料理を<br>お願いします。</div><div class="zh">我們不吃牛肉，也不吃含牛油、牛高湯的料理。</div>',
  askBeef:'<div class="jp">これに牛肉は<br>入っていますか？</div><div class="jp l" style="margin-top:16px">牛脂・牛だしは<br>どうですか？</div><div class="zh">請問這道餐點有牛肉嗎？有牛油或牛高湯嗎？</div>',
  taxFree:'<div class="jp">免税で<br>お願いします。</div><div class="jp l" style="margin-top:16px">パスポートは<br>こちらです。</div><div class="zh">我們要辦免稅（出示護照）。新制：先付含稅價，出境時於機場確認後退稅。</div>'
@@ -507,7 +544,8 @@ document.getElementById('hotelList').innerHTML=hh;
 
 /* ---------- show-card overlay ---------- */
 var overlay=document.getElementById('overlay'),ovContent=document.getElementById('ovContent'),lastFocus=null;
-function openShow(k){if(!SHOW[k])return;lastFocus=document.activeElement;ovContent.innerHTML='<div class="inner">'+SHOW[k]+'</div>';overlay.classList.add('open');document.body.style.overflow='hidden';document.getElementById('ovClose').focus();}
+function openShow(k){if(!SHOW[k])return;openShowHtml(SHOW[k]);}
+function openShowHtml(html){lastFocus=document.activeElement;ovContent.innerHTML='<div class="inner">'+html+'</div>';overlay.classList.add('open');document.body.style.overflow='hidden';document.getElementById('ovClose').focus();}
 function closeShow(){overlay.classList.remove('open');document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus();}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-show]');if(b){e.preventDefault();openShow(b.getAttribute('data-show'));}});
 document.getElementById('ovClose').addEventListener('click',closeShow);
@@ -654,6 +692,63 @@ function confirmDel(b){if(b.dataset.armed){clearTimeout(b._t);delete b.dataset.a
   b._t=setTimeout(function(){if(b.isConnected&&b.dataset.armed){delete b.dataset.armed;b.textContent=b._orig;b.style.color='';}},2500);return false;}
 (function(){var d=document.getElementById('rcDate');if(todayDay)d.value=todayDay.date;})();
 renderRc();
+
+/* ---------- custom show cards ---------- */
+var CU_KEY='trip2701_custom';
+var cuList=store(CU_KEY)||[];
+var cuZh=document.getElementById('cuZh'),cuJa=document.getElementById('cuJa'),cuStatus=document.getElementById('cuStatus'),cuGoogle=document.getElementById('cuGoogle');
+function cuMsg(t,cls){cuStatus.className='status'+(cls?' '+cls:'');cuStatus.textContent=t;}
+function updGoogle(){cuGoogle.href='https://translate.google.com/?sl=zh-TW&tl=ja&op=translate&text='+encodeURIComponent(cuZh.value.trim());}
+cuZh.addEventListener('input',updGoogle);
+[].forEach.call(document.querySelectorAll('[data-tpl]'),function(b){b.addEventListener('click',function(){
+  cuZh.value=b.getAttribute('data-tpl');cuJa.value='';updGoogle();cuMsg('');cuZh.focus();
+  var i=cuZh.value.indexOf('＿＿');try{if(i>=0)cuZh.setSelectionRange(i,i+2);else cuZh.setSelectionRange(cuZh.value.length,cuZh.value.length);}catch(e){}
+});});
+function sizeClass(t){var n=t.length;return n<=14?'':(n<=40?' l':'');}
+function customHtml(ja,zh){
+  var n=ja.length,fs=n<=14?34:n<=40?28:n<=90?22:18;
+  return '<div class="jp" style="font-size:'+fs+'px;white-space:pre-wrap">'+esc(ja)+'</div>'+(zh?'<div class="zh" style="white-space:pre-wrap">'+esc(zh)+'</div>':'');
+}
+document.getElementById('cuTrans').addEventListener('click',function(){
+  var t=cuZh.value.trim();
+  if(!t){cuMsg('請先輸入中文','ng-text');cuZh.focus();return;}
+  if(!navigator.onLine){cuMsg('目前離線，無法翻譯。可直接在日文欄手動輸入。','ng-text');return;}
+  var btn=this;btn.disabled=true;cuMsg('翻譯中…');
+  var ctrl=('AbortController' in window)?new AbortController():null,timer=setTimeout(function(){if(ctrl)ctrl.abort();},10000);
+  fetch('https://api.mymemory.translated.net/get?'+new URLSearchParams({q:t,langpair:'zh-TW|ja'}).toString(),ctrl?{signal:ctrl.signal}:{})
+   .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+   .then(function(j){
+     clearTimeout(timer);
+     var out=j&&j.responseData&&j.responseData.translatedText;
+     if(+j.responseStatus!==200||!out||/MYMEMORY WARNING|QUERY LENGTH LIMIT|INVALID/i.test(out))throw new Error('quota');
+     var d=document.createElement('textarea');d.innerHTML=out;cuJa.value=d.value;
+     cuMsg('✅ 翻譯完成，可再修改後出示','ok-text');
+   })
+   .catch(function(e){clearTimeout(timer);cuMsg((e&&e.message==='quota'?'翻譯服務今日額度已滿或無結果':'翻譯失敗（網路問題）')+'，請按「用 Google 翻譯開啟」，再把結果貼到日文欄。','ng-text');})
+   .then(function(){btn.disabled=false;});
+});
+document.getElementById('cuShow').addEventListener('click',function(){
+  var ja=cuJa.value.trim(),zh=cuZh.value.trim();
+  if(!ja){cuMsg('日文欄是空的：先翻譯，或手動輸入日文','ng-text');return;}
+  openShowHtml(customHtml(ja,zh));
+});
+document.getElementById('cuSave').addEventListener('click',function(){
+  var ja=cuJa.value.trim(),zh=cuZh.value.trim();
+  if(!ja){cuMsg('日文欄是空的，無法儲存','ng-text');return;}
+  cuList.unshift({ja:ja,zh:zh});store(CU_KEY,cuList);renderCu();cuMsg('💾 已存到「我的常用卡」','ok-text');
+});
+function renderCu(){
+  var el=document.getElementById('cuList');
+  if(!cuList.length){el.innerHTML='<p class="muted">還沒有存卡片。</p>';return;}
+  el.innerHTML=cuList.map(function(c,i){return '<div class="saved-item"><div class="m"><b>'+esc(c.zh||c.ja)+'</b><span>'+esc(c.ja)+'</span></div>'+
+    '<button class="btn small solid" data-cu-show="'+i+'">出示</button><button class="btn small" data-cu-del="'+i+'" aria-label="刪除">✕</button></div>';}).join('');
+}
+document.getElementById('cuList').addEventListener('click',function(e){
+  var s=e.target.closest('[data-cu-show]'),d=e.target.closest('[data-cu-del]');
+  if(s){var c=cuList[+s.getAttribute('data-cu-show')];if(c)openShowHtml(customHtml(c.ja,c.zh));}
+  if(d&&confirmDel(d)){cuList.splice(+d.getAttribute('data-cu-del'),1);store(CU_KEY,cuList);renderCu();}
+});
+renderCu();
 
 /* ---------- checklist ---------- */
 var CK_KEY='trip2701_checklist';

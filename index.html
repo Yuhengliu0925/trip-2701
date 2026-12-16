@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0F4C81">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="京阪之旅">
+<title>京都・大阪 6 日行程｜2027/1/10–1/15</title>
+<style>
+:root{
+  --bg:#F8FAFC; --card:#FFFFFF; --text:#1E293B; --muted:#64748B; --line:#E2E8F0;
+  --primary:#0F4C81; --primary-soft:#E8F0F8;
+  --c-traffic:#1D4ED8; --c-traffic-bg:#DBEAFE;
+  --c-spot:#15803D; --c-spot-bg:#DCFCE7;
+  --c-food:#C2410C; --c-food-bg:#FFEDD5;
+  --c-stay:#7E22CE; --c-stay-bg:#F3E8FF;
+  --warn:#B45309; --warn-bg:#FEF3C7;
+  --danger:#B91C1C; --danger-bg:#FEE2E2;
+  --ok:#15803D; --ok-bg:#DCFCE7;
+  --nav-h:56px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
+  font-size:16px;line-height:1.6}
+.wrap{max-width:600px;margin:0 auto;padding:0 14px 48px}
+section{scroll-margin-top:calc(var(--nav-h) + 10px);margin-top:22px}
+h1{font-size:24px;margin:0 0 4px;line-height:1.3}
+h2{font-size:20px;margin:0 0 10px;color:var(--primary);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h3{font-size:16px;margin:0 0 4px}
+p{margin:6px 0}
+small,.muted{color:var(--muted);font-size:14px}
+a{color:var(--primary)}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#0F4C81,#1E6FB5);color:#fff;margin:0 -14px;padding:22px 18px 20px}
+.hero .sub{opacity:.9;font-size:15px}
+.hero .pill{display:inline-block;background:rgba(255,255,255,.18);border-radius:999px;padding:3px 10px;font-size:13px;margin:8px 6px 0 0}
+
+/* sticky nav */
+.nav{position:sticky;top:0;z-index:100;background:rgba(248,250,252,.96);backdrop-filter:saturate(1.5) blur(8px);
+  -webkit-backdrop-filter:saturate(1.5) blur(8px);border-bottom:1px solid var(--line);margin:0 -14px}
+.nav-inner{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;scrollbar-width:none;height:var(--nav-h);align-items:center}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav a{flex:0 0 auto;min-height:36px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:var(--text);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.nav a.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.nav a.today-link{border-color:#F59E0B;color:#B45309}
+.nav a.today-link.active{background:#F59E0B;color:#fff}
+
+/* cards */
+.card{background:var(--card);border-radius:14px;box-shadow:0 1px 3px rgba(15,23,42,.06),0 1px 2px rgba(15,23,42,.04);
+  padding:14px 14px;margin:10px 0;border:1px solid #EEF2F6}
+.badge{display:inline-flex;align-items:center;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;line-height:1.6;white-space:nowrap}
+.b-traffic{color:var(--c-traffic);background:var(--c-traffic-bg)}
+.b-spot{color:var(--c-spot);background:var(--c-spot-bg)}
+.b-food{color:var(--c-food);background:var(--c-food-bg)}
+.b-stay{color:var(--c-stay);background:var(--c-stay-bg)}
+.b-ok{color:var(--ok);background:var(--ok-bg)}
+.b-todo{color:var(--warn);background:var(--warn-bg)}
+.b-today{color:#fff;background:#F59E0B}
+
+/* overview */
+.ov{display:block;text-decoration:none;color:inherit}
+.ov-row{display:flex;gap:12px;align-items:flex-start}
+.ov-date{flex:0 0 54px;text-align:center;background:var(--primary-soft);color:var(--primary);border-radius:10px;padding:6px 0;font-weight:700;line-height:1.25}
+.ov-date .d{font-size:18px}.ov-date .w{font-size:12px}
+.ov-route{font-size:15px;font-weight:600}
+.ov-note{font-size:13px;color:var(--muted);margin-top:2px}
+.ov.today .card{outline:2px solid #F59E0B}
+
+/* timeline */
+.day-head{background:var(--card);border-radius:14px;padding:12px 14px;border:1px solid #EEF2F6;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+.day-head .key{margin-top:8px;font-size:14px;background:var(--primary-soft);color:var(--primary);border-radius:8px;padding:6px 10px;font-weight:600}
+.tl{position:relative;margin:12px 0 0;padding-left:26px}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:#CBD5E1}
+.stop{position:relative}
+.stop::before{content:"";position:absolute;left:-23px;top:20px;width:12px;height:12px;border-radius:50%;
+  background:#fff;border:3px solid var(--primary)}
+.stop.t-traffic::before{border-color:var(--c-traffic)}
+.stop.t-spot::before{border-color:var(--c-spot)}
+.stop.t-food::before{border-color:var(--c-food)}
+.stop.t-stay::before{border-color:var(--c-stay)}
+.stop .card{margin:8px 0}
+.stop-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:2px}
+.time{font-weight:800;color:var(--primary);font-variant-numeric:tabular-nums}
+.stop p{font-size:15px}
+.stop ul{margin:6px 0;padding-left:20px;font-size:15px}
+.stop li{margin:2px 0}
+.actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:38px;padding:0 14px;border-radius:10px;
+  font-size:14px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:#fff;color:var(--primary);cursor:pointer;font-family:inherit}
+.btn.map{background:var(--primary-soft);border-color:transparent}
+.btn.solid{background:var(--primary);color:#fff;border-color:var(--primary)}
+.btn.small{min-height:36px;padding:0 10px;font-size:13px}
+.btn:active{transform:scale(.98)}
+
+/* callouts */
+.callout{border-left:4px solid var(--primary);background:var(--primary-soft);border-radius:8px;padding:10px 12px;margin:8px 0;font-size:15px}
+.callout b{display:block;margin-bottom:2px}
+.callout.warn{border-color:#F59E0B;background:var(--warn-bg)}
+.callout.danger{border-color:#DC2626;background:var(--danger-bg)}
+.callout.ok{border-color:#16A34A;background:var(--ok-bg)}
+.callout ul{margin:4px 0;padding-left:20px}
+
+/* tables & forms */
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}
+.kv dt{color:var(--muted)}.kv dd{margin:0}
+label{font-size:14px;color:var(--muted);display:block;margin-bottom:4px}
+input[type=number],input[type=text],input[type=date],select{width:100%;min-height:44px;border:1px solid #CBD5E1;border-radius:10px;
+  padding:8px 12px;font-size:16px;font-family:inherit;background:#fff;color:var(--text)}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.seg{display:flex;border:1px solid #CBD5E1;border-radius:10px;overflow:hidden}
+.seg button{flex:1;min-height:40px;border:0;background:#fff;font-size:14px;font-weight:700;color:var(--muted);font-family:inherit;cursor:pointer}
+.seg button.on{background:var(--primary);color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.result{margin-top:10px;padding:10px 12px;border-radius:10px;background:#F1F5F9;font-size:15px}
+.result .big{font-size:22px;font-weight:800}
+.ok-text{color:var(--ok);font-weight:700}.ng-text{color:var(--danger);font-weight:700}
+
+/* checklist */
+.check{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 4px;border-bottom:1px solid var(--line);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.check:last-child{border-bottom:0}
+.check input{width:22px;height:22px;flex:0 0 22px;accent-color:var(--primary)}
+.check span{font-size:15px}
+.check.done span{color:var(--muted);text-decoration:line-through}
+.progress{height:8px;background:#E2E8F0;border-radius:999px;overflow:hidden;margin:6px 0 4px}
+.progress i{display:block;height:100%;background:var(--primary);width:0;transition:width .2s}
+
+/* receipts */
+.rc{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.rc:last-child{border-bottom:0}
+.rc .m{flex:1;min-width:0}
+.rc .m b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* show-card overlay */
+.overlay{position:fixed;inset:0;z-index:300;background:#fff;display:none;flex-direction:column;padding:16px 18px calc(16px + env(safe-area-inset-bottom))}
+.overlay.open{display:flex}
+.overlay .ov-close{align-self:flex-end;min-height:44px;min-width:44px;font-size:16px}
+.overlay .content{flex:1;display:flex;flex-direction:column;overflow:auto}
+.overlay .content>.inner{margin:auto 0;padding:8px 0}
+.overlay .jp{font-size:34px;font-weight:800;line-height:1.45;word-break:break-all}
+.overlay .jp.l{font-size:28px}
+.overlay .tel{font-size:30px;font-weight:800;margin-top:14px;font-variant-numeric:tabular-nums}
+.overlay .zh{font-size:16px;color:var(--muted);margin-top:16px}
+.overlay .hl{background:#FEF08A}
+
+.footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
+.toTop{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:90;width:44px;height:44px;border-radius:50%;
+  background:var(--primary);color:#fff;border:0;font-size:20px;box-shadow:0 4px 12px rgba(15,76,129,.3);display:none;cursor:pointer}
+.toTop.show{display:block}
+@media (min-width:640px){.hero{border-radius:0 0 18px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>京都・大阪 6 日自由行</h1>
+    <div class="sub">2027/1/10（日）– 1/15（五）・4 位大人・京都 2 晚＋大阪 3 晚</div>
+    <span class="pill">🚫🐄 全程不吃牛</span><span class="pill" id="countdown">—</span>
+  </header>
+
+  <nav class="nav" aria-label="快速跳轉">
+    <div class="nav-inner" id="navInner">
+      <a href="#overview" data-target="overview">總覽</a>
+      <a href="#d1" data-target="d1">1/10</a>
+      <a href="#d2" data-target="d2">1/11</a>
+      <a href="#d3" data-target="d3">1/12</a>
+      <a href="#d4" data-target="d4">1/13</a>
+      <a href="#d5" data-target="d5">1/14</a>
+      <a href="#d6" data-target="d6">1/15</a>
+      <a href="#cards" data-target="cards">出示卡</a>
+      <a href="#money" data-target="money">匯率</a>
+      <a href="#tax" data-target="tax">退稅</a>
+      <a href="#info" data-target="info">交通住宿</a>
+      <a href="#checklist" data-target="checklist">清單</a>
+    </div>
+  </nav>
+
+  <!-- ===== 總覽 ===== -->
+  <section id="overview">
+    <h2>📅 行程總覽</h2>
+    <div id="overviewList"></div>
+    <div class="callout warn">
+      <b>全員注意：不吃牛</b>
+      點餐前看成分或問店員。常藏牛肉的有：肉うどん（關西多為牛肉）、關東煮牛筋、すじ焼き、日式咖哩、すき焼き、牛丼。點下方「出示卡」可全螢幕給店員看。
+    </div>
+  </section>
+
+  <div id="days"></div>
+
+  <!-- ===== 出示卡 ===== -->
+  <section id="cards">
+    <h2>🪪 全螢幕出示卡</h2>
+    <div class="card">
+      <p class="muted">點按鈕後全螢幕顯示大字，直接把手機拿給司機或店員看。</p>
+      <div class="actions" style="justify-content:flex-start">
+        <button class="btn solid" data-show="taxiKyoto">🚕 京都飯店</button>
+        <button class="btn solid" data-show="taxiOsaka">🚕 大阪飯店</button>
+        <button class="btn solid" data-show="noBeef">🚫 不吃牛肉</button>
+        <button class="btn solid" data-show="askBeef">❓ 有牛肉嗎</button>
+        <button class="btn solid" data-show="taxFree">🧾 免稅結帳</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 匯率 ===== -->
+  <section id="money">
+    <h2>💱 即時匯率換算</h2>
+    <div class="card">
+      <div class="row">
+        <div><label for="jpy">日圓 JPY</label><input id="jpy" type="number" inputmode="decimal" placeholder="例如 1000"></div>
+        <div><label for="twd">新台幣 TWD</label><input id="twd" type="number" inputmode="decimal" placeholder="自動換算"></div>
+      </div>
+      <div class="chips">
+        <button class="btn small" data-jpy="500">¥500</button>
+        <button class="btn small" data-jpy="1000">¥1,000</button>
+        <button class="btn small" data-jpy="3500">¥3,500</button>
+        <button class="btn small" data-jpy="5000">¥5,000</button>
+        <button class="btn small" data-jpy="10000">¥10,000</button>
+      </div>
+      <div class="result" id="rateInfo">匯率載入中…</div>
+      <div class="actions">
+        <button class="btn small" id="rateRefresh">🔄 重新抓取匯率</button>
+        <button class="btn small" id="rateManualBtn">✏️ 手動輸入匯率</button>
+      </div>
+      <div id="rateManualBox" style="display:none;margin-top:8px"><div id="rateErr" class="ng-text" style="font-size:14px"></div>
+        <label for="rateManual">1 日圓 = ? 新台幣（例如刷卡帳單或換匯處的匯率）</label>
+        <div class="row"><input id="rateManual" type="number" step="0.0001" inputmode="decimal"><button class="btn solid" id="rateManualSave" style="flex:0 0 auto">儲存</button></div>
+      </div>
+      <p class="muted" style="margin-top:8px">資料來源：open.er-api.com（免金鑰的公開匯率，約每日更新，屬參考中間價，實際刷卡或換匯會有價差）。沒網路時自動使用上次儲存的匯率。</p>
+    </div>
+  </section>
+
+  <!-- ===== 退稅 ===== -->
+  <section id="tax">
+    <h2>🧾 退稅（2026/11/1 起新制）</h2>
+    <div class="card">
+      <h3>新制重點</h3>
+      <ul style="padding-left:20px;margin:6px 0;font-size:15px">
+        <li><b>先付含稅價、出境才退</b>：在免稅店出示護照，以含稅價結帳；出境時海關確認商品帶出日本後才退稅。</li>
+        <li><b>門檻</b>：同一店、同一天、<b>未稅滿 ¥5,000</b>。一般品與消耗品不再分開，可合併計算；消耗品 50 萬上限與密封袋取消。</li>
+        <li><b>期限</b>：購買日起 90 天內出境並完成海關確認。</li>
+        <li><b>退款</b>：綠燈不等於當場拿錢，由店家或退稅業者退到信用卡、帳戶或 App，可能有手續費，依各店規定。</li>
+      </ul>
+      <div class="callout warn">
+        <b>1/15 關西機場 T1 的順序（很重要）</b>
+        <ul>
+          <li>先到 <b>4F 出境大廳（一般區）</b>的「免稅手續終端機」掃護照 → 需連專用 Wi-Fi。</li>
+          <li><b>綠燈</b>＝完成；<b>紅燈</b>＝到旁邊海關檢查處，出示護照與商品。</li>
+          <li>完成後<b>才去 AirAsia 櫃台托運</b>。免稅品先別放進托運行李。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>退稅試算</h3>
+      <div class="row" style="margin-top:6px">
+        <div><label>金額類型</label><div class="seg" id="taxMode"><button data-v="incl" class="on">含稅價</button><button data-v="excl">未稅價</button></div></div>
+        <div><label>稅率</label><div class="seg" id="taxRate"><button data-v="10" class="on">10%</button><button data-v="8">8% 食品</button></div></div>
+      </div>
+      <div style="margin-top:10px"><label for="taxAmt">金額（日圓）</label><input id="taxAmt" type="number" inputmode="numeric" placeholder="輸入收據金額"></div>
+      <div class="result" id="taxResult">輸入金額後顯示是否達門檻。</div>
+    </div>
+
+    <div class="card">
+      <h3>退稅收據紀錄</h3>
+      <p class="muted">記在這台手機裡，機場確認時拿來對照。同店同日會自動加總判斷門檻。</p>
+      <div style="margin-top:8px"><label for="rcStore">店名</label><input id="rcStore" type="text" placeholder="例如 臨空城 Outlet ○○店"></div>
+      <div class="row" style="margin-top:8px">
+        <div><label for="rcDate">日期</label>
+          <select id="rcDate">
+            <option value="2027-01-10">1/10 日</option><option value="2027-01-11">1/11 一</option>
+            <option value="2027-01-12">1/12 二</option><option value="2027-01-13">1/13 三</option>
+            <option value="2027-01-14">1/14 四</option><option value="2027-01-15">1/15 五</option>
+          </select></div>
+        <div><label for="rcAmt">含稅金額 ¥</label><input id="rcAmt" type="number" inputmode="numeric"></div>
+      </div>
+      <div class="row" style="margin-top:8px;align-items:flex-end">
+        <div><label>稅率</label><div class="seg" id="rcRate"><button data-v="10" class="on">10%</button><button data-v="8">8%</button></div></div>
+        <button class="btn solid" id="rcAdd" style="flex:0 0 auto;min-height:42px">＋ 新增</button>
+      </div>
+      <div id="rcList" style="margin-top:10px"></div>
+      <div class="result" id="rcSum"></div>
+    </div>
+  </section>
+
+  <!-- ===== 交通住宿 ===== -->
+  <section id="info">
+    <h2>🚆 交通票券與住宿</h2>
+    <div class="card" id="ticketList"></div>
+    <div id="hotelList"></div>
+  </section>
+
+  <!-- ===== 清單 ===== -->
+  <section id="checklist">
+    <h2>✅ 行前與購票清單</h2>
+    <div class="card">
+      <div class="progress"><i id="ckBar"></i></div>
+      <div class="muted" id="ckText"></div>
+      <div id="ckList" style="margin-top:6px"></div>
+      <div class="actions"><button class="btn small" id="ckReset">重設勾選</button></div>
+    </div>
+  </section>
+
+  <p class="footer">時間、票價與營業時間為規劃時查詢的資料，出發前與當天請以官方公告為準。<br>本頁僅供家人自用。</p>
+</div>
+
+<button class="toTop" id="toTop" aria-label="回到頂部">↑</button>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <button class="btn ov-close" id="ovClose">✕ 關閉</button>
+  <div class="content" id="ovContent"></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- helpers ---------- */
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function mapUrl(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);}
+function mapBtn(q){return '<a class="btn map" href="'+mapUrl(q)+'" target="_blank" rel="noopener noreferrer">📍 Google Maps 導航</a>';}
+function store(k,v){try{if(v===undefined){var r=localStorage.getItem(k);return r?JSON.parse(r):null;}localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}}
+function yen(n){return '¥'+Math.round(n).toLocaleString('en-US');}
+var TYPE={traffic:['交通','b-traffic'],spot:['景點','b-spot'],food:['美食','b-food'],stay:['住宿','b-stay']};
+
+/* ---------- 行程資料 ---------- */
+var DAYS=[
+{id:'d1',date:'2027-01-10',md:'1/10',wd:'日',city:'京都',
+ route:'關西機場 ➔ Haruka ➔ 京都站 ➔ 飯店',
+ note:'抵達日，輕鬆走',
+ key:'13:44 Haruka（車票已買好）',
+ stops:[
+  {t:'11:05',type:'traffic',title:'抵達關西機場 T1（VZ566）',body:'<p>入境、領行李、走到 JR 站，抓 60–90 分鐘。</p>',map:'関西空港駅 JR'},
+  {t:'12:30',type:'food',title:'機場買午餐，帶上 Haruka 吃',body:'<p>選飯糰（鮭魚、梅子）、三明治、唐揚雞、鮭魚或鯖魚便當。</p><div class="callout warn"><b>避開</b>牛丼、牛肉燒、すき焼き風便當。不確定就看背面原材料有無「牛肉・牛脂」。</div>'},
+  {t:'13:44',type:'traffic',title:'JR 特急 Haruka 關西機場 → 京都',badge:['✅ 已訂','b-ok'],body:'<p>13:44 發車、15:04 抵達京都站，4 張車票已買好。</p><div class="callout"><b>月台提醒</b>從 JR 關西機場站上車，看清楚車票上的車廂與座位號碼。點下方「開啟車票 QR Code」直接過閘門。</div>',map:'関西空港駅',link:['🎫 開啟車票 QR Code','https://guest-ui.west-qr.com/#/']},
+  {t:'15:30',type:'stay',title:'入住 ALA HOTEL KYOTO（アルアホテル京都）',body:'<p>京都站中央口步行約 4 分鐘；15:00 起可入住，對面就有便利商店。</p>',map:'アルアホテル京都 京都市下京区塩小路町518',show:'taxiKyoto'},
+  {t:'傍晚',type:'food',title:'京都站周邊晚餐（當天決定）',body:'<ul><li><b>本家第一旭</b>：豬骨醬油拉麵，步行約 5 分（週四公休）</li><li><b>京都拉麵小路</b>：京都站大樓 10F，多家拉麵，11:00–22:00</li><li><b>京都おぶや</b>：高湯茶泡飯，點前確認高湯</li></ul>',map:'京都駅 京都拉麺小路'},
+  {t:'20:00',type:'stay',title:'飯店 10F 大浴場（天然溫泉露天）',body:'<p>15:00–23:00、隔天 6:00–10:00。毛巾從房間帶去。今晚早點睡，明早 7:00 早餐。</p>'}
+ ]},
+{id:'d2',date:'2027-01-11',md:'1/11',wd:'一',city:'京都',holiday:'成人之日',
+ route:'伏見稻荷 ➔ 京都ゑびす神社 ➔ 祇園 ➔ 先斗町',
+ note:'日本連假最後一天，人多',
+ key:'7:00 吃早餐、7:40 出發；今晚早睡（明天 5:15 起床）',
+ stops:[
+  {t:'7:00',type:'food',title:'飯店早餐（2F 自助餐）',body:'<p>60 種以上的自助餐。<b>咖哩、漢堡排、燉牛肉</b>常含牛，看標示或問：「牛肉は入っていますか？」</p>'},
+  {t:'7:40',type:'traffic',title:'JR 奈良線 京都 → 稻荷',body:'<p>京都站步行過去搭車，到稻荷站約 5 分鐘，出站就是神社。</p>',map:'JR稲荷駅'},
+  {t:'8:15',type:'spot',title:'伏見稻荷大社・千本鳥居',body:'<p>全天開放。連假人潮會越來越多，趁早爬鳥居。</p>',map:'伏見稲荷大社 京都'},
+  {t:'10:30',type:'food',title:'稻荷參道小吃（提早午餐）',body:'<p>狐狸烏龍麵（きつねうどん）、烤雞串。</p><div class="callout warn"><b>注意</b>「肉うどん」在關西通常是牛肉。</div>'},
+  {t:'13:00',type:'spot',title:'京都ゑびす神社（十日戎）',body:'<p>十日戎祭典 1/8–1/12 舉行，人潮多。</p><div class="callout"><b>可選：舞妓授福笹</b>1/11 約 14:00–16:00 在這間神社，想看可多待，晚點再去建仁寺。</div>',map:'京都ゑびす神社'},
+  {t:'14:00',type:'spot',title:'建仁寺・花見小路',body:'<p>祇園一帶散步，步行即可從惠比壽神社過來。</p>',map:'建仁寺 京都'},
+  {t:'17:30',type:'food',title:'鴨川・先斗町晚餐（當天決定）',body:'<p>連假最後一晚，熱門店會排隊，建議早點去。想吃好一點的壽司可考慮<b>鮨まつもと</b>（祇園四條，套餐約 ¥22,000 起）。</p>',map:'先斗町 京都'},
+  {t:'20:30',type:'stay',title:'回飯店早睡',body:'<div class="callout danger"><b>明天 5:15 起床</b>5:30 出發去清水寺。順便整理好行李，明天要退房。</div>'}
+ ]},
+{id:'d3',date:'2027-01-12',md:'1/12',wd:'二',city:'京都 → 大阪',
+ route:'清水寺 ➔ 七條 ➔ 京阪 ➔ 天滿橋 ➔ 黑門 ➔ 道頓堀',
+ note:'清晨清水寺、換飯店日',
+ key:'5:30 出發；11:00 前退房；京阪 Premium Car 當天買',
+ stops:[
+  {t:'5:30',type:'traffic',title:'出發前往清水寺',body:'<p>計程車最快（4 人分攤划算），或搭首班巴士。</p><div class="callout warn"><b>清晨很冷</b>戴手套、帽子、貼暖暖包。</div>',map:'清水寺 京都'},
+  {t:'6:00',type:'spot',title:'清水寺（開門即入）',body:'<p>清水舞台、本堂、音羽之瀧。拜觀費 ¥500。清晨幾乎沒人，最好拍照。</p>',map:'清水寺 京都'},
+  {t:'7:30',type:'spot',title:'二年坂・三年坂・八坂塔',body:'<p>店家還沒開，石板路很安靜。</p>',map:'八坂の塔 京都'},
+  {t:'8:30',type:'spot',title:'八坂神社',body:'<p>之後搭計程車或巴士回京都站。</p>',map:'八坂神社 京都'},
+  {t:'9:15',type:'food',title:'飯店附近便利商店買飯糰，回房間吃',body:'<p>鮭魚、梅子、鰹魚、昆布、鮪魚美乃滋；可加煮蛋。<b>避開</b>すき焼き、牛カルビ、牛しぐれ煮。</p>'},
+  {t:'10:30',type:'stay',title:'退房（11:00 前），步行到京阪七條站',body:'<p>約 10 分鐘，拖行李抓 15 分鐘。</p>',map:'京阪 七条駅'},
+  {t:'11:00',type:'traffic',title:'京阪特急 七條 → 天滿橋（Premium Car）',badge:['待購買','b-todo'],body:'<p>約 50 分鐘。除了一般車票，另買 Premium Car 券。</p><div class="callout"><b>怎麼買</b><ul><li>月台無現金售票機：只賣<b>當天</b>車次、顯示最近最多 5 班，可刷信用卡、IC 卡、QR，有中文介面。</li><li>車站窗口：<b>只收現金</b>。</li><li>買不到相鄰 4 席 → 直接搭一般車廂（特急不用劃位）。</li></ul></div>',map:'京阪 七条駅'},
+  {t:'12:00',type:'stay',title:'Hotel Keihan Tenmabashi Ekimae 寄放行李',body:'<p><b>ホテル京阪 天満橋駅前</b>，天滿橋站步行 1 分鐘；15:00 後才能入住，先寄放。</p><div class="callout warn"><b>別走錯</b>附近另有「ホテル京阪 天満橋」（沒有「駅前」），是不同間。</div>',map:'ホテル京阪 天満橋駅前 大阪市中央区天満橋京町2-13',show:'taxiOsaka'},
+  {t:'13:30',type:'food',title:'黑門市場午餐',body:'<p><b>天地人豚丼</b>：炭烤厚切豬肉丼（週一公休，今天週二 OK）。也可吃海鮮串燒、玉子燒。</p>',map:'黒門市場 大阪'},
+  {t:'15:00',type:'spot',title:'心齋橋・難波逛街',body:'<p>今天不買周遊券，輕鬆走走。</p>',map:'心斎橋筋商店街'},
+  {t:'18:30',type:'food',title:'道頓堀晚餐（當天決定）',body:'<ul><li><b>道頓堀今井</b>：狐狸烏龍麵、親子丼（週三公休，今天 OK）</li><li><b>美津の</b>：好み燒，點豬玉、海鮮、山芋燒；「美津の燒」裡的絞肉要先問</li><li>章魚燒也很適合邊走邊吃</li></ul>',map:'道頓堀 大阪'}
+ ]},
+{id:'d4',date:'2027-01-13',md:'1/13',wd:'三',city:'大阪',
+ route:'天滿橋 ➔ 梅田 ➔ 箕面萱野 ➔ 勝尾寺 ➔ 梅田',
+ note:'勝運達摩寺；不用周遊券',
+ key:'8:10 出發，搭 9:25 阪急巴士（當天確認時刻）',
+ stops:[
+  {t:'8:10',type:'traffic',title:'天滿橋 → 梅田 → 箕面萱野',body:'<p>谷町線到東梅田，轉御堂筋線（直通北大阪急行）到終點箕面萱野。這段不在周遊券範圍，刷 IC 卡或買票。</p>',map:'箕面萱野駅'},
+  {t:'9:25',type:'traffic',title:'阪急巴士 往勝尾寺',body:'<p>單程約 ¥800。</p><div class="callout warn"><b>班次少</b>平日上午只有幾班，手上的時刻是 2024 年資料。到站先確認<b>去程與回程</b>巴士時間，拍照存下。</div>',map:'箕面萱野駅 バス乗り場'},
+  {t:'10:15',type:'spot',title:'勝尾寺',body:'<p>8:00–17:00 開放（16:30 截止入場），入山料約 ¥500。滿山達摩，祈求「勝運」，約停留 1.5–2 小時。</p>',map:'勝尾寺 箕面'},
+  {t:'12:30',type:'food',title:'午餐（寺內或回箕面萱野站周邊）',body:'<p>當天看體力決定。</p>'},
+  {t:'14:30',type:'traffic',title:'回梅田',body:'<p>巴士回箕面萱野，再搭地鐵到梅田。</p>',map:'梅田駅 大阪'},
+  {t:'16:00',type:'spot',title:'梅田逛街',body:'<p>阪急百貨、Grand Front Osaka、HEP FIVE。</p>',map:'グランフロント大阪'},
+  {t:'晚餐',type:'food',title:'梅田・北新地晚餐（當天決定）',body:'<ul><li><b>鮨 かうと</b>（北新地，江戶前壽司，Tabelog 約 3.57）</li><li><b>鮨 澤むら</b>（大阪站步行約 400m）</li><li><b>かしわ屋将軍</b>（不在梅田：在天滿站，回飯店方向，七輪炭火烤雞）</li></ul><div class="callout warn"><b>今天週三</b>道頓堀今井公休。</div>',map:'北新地 大阪'}
+ ]},
+{id:'d5',date:'2027-01-14',md:'1/14',wd:'四',city:'大阪',pass:true,
+ route:'大阪城 ➔ 空中庭園 ➔ 新世界 ➔ 阿倍野 ➔ 道頓堀',
+ note:'大阪周遊券 1 日券集中使用',
+ key:'周遊券日：每人手機準備好 QR；空中庭園 15:00 前進場',
+ stops:[
+  {t:'早上',type:'traffic',title:'啟用大阪周遊券 1 日券',badge:['待購買','b-todo'],body:'<p>1 日券 ¥3,500，QR 電子票，每人手機都要能開。今天只搭地鐵，用 1 日券就夠。</p><div class="callout ok"><b>回本計算</b>大阪城＋空中庭園＋通天閣＋水上巴士原價合計約 ¥6,700。</div>'},
+  {t:'9:00',type:'spot',title:'大阪城天守閣',badge:['周遊券免費','b-ok'],body:'<p>從飯店步行約 20 分鐘。</p>',map:'大阪城天守閣'},
+  {t:'11:30',type:'spot',title:'梅田藍天大廈空中庭園展望台',badge:['15:00 前免費','b-ok'],body:'<div class="callout warn"><b>15:00 前入場才免費</b>之後只打 8 折，所以排在中午前。</div>',map:'梅田スカイビル 空中庭園展望台'},
+  {t:'12:45',type:'food',title:'梅田午餐（當天決定）',body:'<p>梅田地下街、百貨美食街選擇多。</p>'},
+  {t:'14:30',type:'spot',title:'通天閣・新世界',badge:['周遊券免費','b-ok'],body:'<div class="callout danger"><b>串炸別選「串かつだるま」</b>用牛脂（ヘッド油）炸，招牌どて焼き是牛筋。另「なんば おかる」週四公休。</div>',map:'通天閣 大阪'},
+  {t:'16:30',type:'spot',title:'阿倍野 HARUKAS 300 展望台',badge:['待購買・周遊券僅 9 折','b-todo'],body:'<p>看夕陽轉夜景。周遊券<b>不是免費</b>，現場 9 折或事先線上購票。</p>',map:'あべのハルカス 展望台 ハルカス300'},
+  {t:'18:30',type:'spot',title:'道頓堀水上巴士（Tonbori River Cruise）',badge:['周遊券免費','b-ok'],body:'<p>冬季營運時間以官方公告為準，到了先排隊拿號碼牌。</p>',map:'とんぼりリバークルーズ 道頓堀'},
+  {t:'19:30',type:'food',title:'最後一晚晚餐（道頓堀・法善寺橫丁）',body:'<p>當天決定。今晚整理行李，明天 11:00 前退房。</p>',map:'法善寺横丁 大阪'}
+ ]},
+{id:'d6',date:'2027-01-15',md:'1/15',wd:'五',city:'大阪 → 回台',
+ route:'中之島 ➔ 天王寺 ➔ 臨空城 Outlet ➔ 關西機場',
+ note:'帶行李逛 Outlet 再去機場',
+ key:'11:00 退房；17:30 到機場先辦退稅確認，再托運',
+ stops:[
+  {t:'9:30',type:'spot',title:'中之島公園・中央公會堂（可選）',body:'<p>離飯店近，輕鬆散步。</p>',map:'大阪市中央公会堂'},
+  {t:'11:00',type:'stay',title:'退房，帶著行李出發',body:'<p>確認護照、免稅品收據都在身上。</p>'},
+  {t:'11:15',type:'traffic',title:'谷町線 天滿橋 → 天王寺',body:'<p>不用轉車，約 10 分鐘。</p>',map:'天王寺駅 JR'},
+  {t:'11:45',type:'traffic',title:'JR 關空快速 天王寺 → 臨空城（りんくうタウン）',body:'<p>約 45–50 分鐘，臨空城站是關西機場前一站。</p><div class="callout warn"><b>坐對車廂</b>「關空快速」常與「紀州路快速」連結行駛，途中在日根野分開。請坐<b>標示「關西空港」行</b>的車廂，看月台與車廂上的標示。</div>',map:'りんくうタウン駅'},
+  {t:'12:45',type:'spot',title:'臨空城 Premium Outlet（りんくうプレミアム・アウトレット）',body:'<p>約 250 家店，10:00–20:00（餐廳 11:00–21:00）。臨空城站步行約 6 分鐘。</p><div class="callout"><b>省錢與行李</b><ul><li>到服務台出示護照可領<b>外國旅客優惠券</b>（每本護照 1 冊，多數非餐飲店 5–20% off）。</li><li>Welcome Center 有 <b>TUMOCA Express</b> 行李寄放（2023 年資料：1 件 1 日 ¥800），到了先寄放，現場確認。</li><li>午餐：Seaside 區 3F 美食廳「RINKU DINING」。</li><li>買的東西記得填入下方「退稅收據紀錄」。</li></ul></div>',map:'りんくうプレミアム・アウトレット'},
+  {t:'17:00',type:'traffic',title:'臨空城站 → 關西機場（1 站）',body:'<p>JR 或南海都可以，約 5–10 分鐘。</p>',map:'りんくうタウン駅'},
+  {t:'17:30',type:'traffic',title:'關西機場 T1：先退稅確認，再托運',body:'<div class="callout danger"><b>順序別搞錯</b>1）4F 一般區免稅終端機掃護照（連專用 Wi-Fi）→ 綠燈完成／紅燈去海關檢查處 → 2）AirAsia 櫃台報到托運 → 3）安檢出境。</div>',map:'関西国際空港 第1ターミナル'},
+  {t:'20:55',type:'traffic',title:'AK177 起飛，回家 ✈️',body:'<p>以機票上的時間為準。</p>'}
+ ]}
+];
+
+var TICKETS=[
+ ['Haruka 關西機場 → 京都（1/10 13:44）','✅ 已訂','b-ok','4 張已買好・<a href="https://guest-ui.west-qr.com/#/" target="_blank" rel="noopener noreferrer">開啟車票 QR</a>'],
+ ['京阪 Premium Car 七條 → 天滿橋（1/12）','待購買','b-todo','當天月台機台（無現金）或窗口（現金）'],
+ ['大阪周遊券 1 日券（1/14）','待購買','b-todo','¥3,500，QR 電子票，每人手機'],
+ ['阿倍野 HARUKAS 300（1/14）','待購買','b-todo','周遊券只打 9 折，可事先線上買'],
+ ['勝尾寺阪急巴士（1/13）','當天','b-todo','單程約 ¥800，到站確認去回時刻']
+];
+var HOTELS=[
+ {name:'ALA HOTEL KYOTO（アルアホテル京都）',when:'1/10 入住 → 1/12 退房（2 晚）',addr:'〒600-8212 京都府京都市下京区東洞院通七条下る塩小路町518',tel:'075-371-0007',
+  info:'京都站中央口步行約 4 分；入住 15:00／退房 11:00；10F 大浴場 15:00–23:00、6:00–10:00；早餐 2F 6:00–9:30',show:'taxiKyoto',q:'アルアホテル京都 京都市下京区塩小路町518'},
+ {name:'Hotel Keihan Tenmabashi Ekimae（ホテル京阪 天満橋駅前）',when:'1/12 入住 → 1/15 退房（3 晚）',addr:'〒540-0032 大阪府大阪市中央区天満橋京町2-13',tel:'06-6946-0321',
+  info:'京阪／地鐵天滿橋站步行 1 分（地鐵 2 號出口）；入住 15:00／退房 11:00。注意不是「ホテル京阪 天満橋」',show:'taxiOsaka',q:'ホテル京阪 天満橋駅前 大阪市中央区天満橋京町2-13'}
+];
+var SHOW={
+ taxiKyoto:'<div class="jp l">このホテルまで<br>お願いします。</div><div class="jp" style="margin-top:14px">アルアホテル京都</div><div class="jp l" style="font-size:22px;margin-top:8px">京都府京都市下京区<br>東洞院通七条下る<br>塩小路町518</div><div class="tel">☎ 075-371-0007</div><div class="zh">請載我們到這間飯店（ALA HOTEL KYOTO，京都站中央口附近）</div>',
+ taxiOsaka:'<div class="jp l">このホテルまで<br>お願いします。</div><div class="jp" style="margin-top:14px">ホテル京阪<br>天満橋<span class="hl">駅前</span></div><div class="jp l" style="font-size:22px;margin-top:8px">大阪府大阪市中央区<br>天満橋京町2-13</div><div class="tel">☎ 06-6946-0321</div><div class="zh">請載我們到這間飯店（Hotel Keihan Tenmabashi <b>Ekimae</b>，天滿橋站旁）</div>',
+ noBeef:'<div class="jp">牛肉は<br>食べられません。</div><div class="jp l" style="margin-top:16px">牛脂・牛だしも<br>使っていない料理を<br>お願いします。</div><div class="zh">我們不吃牛肉，也不吃含牛油、牛高湯的料理。</div>',
+ askBeef:'<div class="jp">これに牛肉は<br>入っていますか？</div><div class="jp l" style="margin-top:16px">牛脂・牛だしは<br>どうですか？</div><div class="zh">請問這道餐點有牛肉嗎？有牛油或牛高湯嗎？</div>',
+ taxFree:'<div class="jp">免税で<br>お願いします。</div><div class="jp l" style="margin-top:16px">パスポートは<br>こちらです。</div><div class="zh">我們要辦免稅（出示護照）。新制：先付含稅價，出境時於機場確認後退稅。</div>'
+};
+var CHECK=[
+ '填寫 Visit Japan Web（入境、海關 QR）',
+ '準備上網方式（eSIM／網卡），每人確認可用',
+ '信用卡（可感應）＋少量日圓現金（Premium Car 窗口、巴士用）',
+ '每人手機加入此頁到主畫面，並先開一次（離線也能看）',
+ '購買大阪周遊券 1 日券（1/14 用，每人一張 QR）',
+ '決定是否事先線上購買 HARUKAS 300 門票',
+ '保暖：手套、帽子、暖暖包（1/12 清晨清水寺）',
+ '好走的鞋（伏見稻荷、勝尾寺階梯多）',
+ '1/13 到箕面萱野先確認勝尾寺去回程巴士時刻',
+ '1/15 免稅品別放托運，機場先做海關確認'
+];
+
+/* ---------- 今天（日本時間） ---------- */
+function tokyoToday(){
+  var q=new URLSearchParams(location.search).get('today');
+  if(q&&/^\d{4}-\d{2}-\d{2}$/.test(q))return q;
+  try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
+  catch(e){var d=new Date(Date.now()+9*3600e3);return d.toISOString().slice(0,10);}
+}
+var TODAY=tokyoToday();
+var todayDay=null;DAYS.forEach(function(d){if(d.date===TODAY)todayDay=d;});
+
+/* ---------- render overview ---------- */
+var ovHtml='';
+DAYS.forEach(function(d){
+  var isT=todayDay&&todayDay.id===d.id;
+  ovHtml+='<a class="ov'+(isT?' today':'')+'" href="#'+d.id+'"><div class="card"><div class="ov-row">'+
+   '<div class="ov-date"><div class="d">'+d.md+'</div><div class="w">週'+d.wd+'</div></div>'+
+   '<div><div class="ov-route">'+esc(d.route)+'</div><div class="ov-note">'+esc(d.city)+'・'+esc(d.note)+
+   (d.holiday?'・<b style="color:#B45309">'+esc(d.holiday)+'</b>':'')+(d.pass?'・<b style="color:#15803D">周遊券日</b>':'')+
+   (isT?' <span class="badge b-today">今天</span>':'')+'</div></div></div></div></a>';
+});
+document.getElementById('overviewList').innerHTML=ovHtml;
+
+/* ---------- render days ---------- */
+var dh='';
+DAYS.forEach(function(d,i){
+  var isT=todayDay&&todayDay.id===d.id;
+  dh+='<section id="'+d.id+'"><h2>Day '+(i+1)+'｜'+d.md+'（'+d.wd+'）'+esc(d.city)+
+      (d.holiday?' <span class="badge b-todo">'+esc(d.holiday)+'</span>':'')+
+      (d.pass?' <span class="badge b-ok">周遊券日</span>':'')+
+      (isT?' <span class="badge b-today">今天</span>':'')+'</h2>'+
+      '<div class="day-head"><div style="font-weight:600">'+esc(d.route)+'</div><div class="key">⭐ 今天重點：'+esc(d.key)+'</div></div><div class="tl">';
+  d.stops.forEach(function(s){
+    var ty=TYPE[s.type];
+    dh+='<div class="stop t-'+s.type+'"><div class="card"><div class="stop-top"><span class="time">'+esc(s.t)+'</span>'+
+        '<span class="badge '+ty[1]+'">'+ty[0]+'</span>'+(s.badge?'<span class="badge '+s.badge[1]+'">'+esc(s.badge[0])+'</span>':'')+'</div>'+
+        '<h3>'+esc(s.title)+'</h3>'+(s.body||'');
+    if(s.map||s.show||s.link){dh+='<div class="actions">'+(s.link?'<a class="btn solid" href="'+esc(s.link[1])+'" target="_blank" rel="noopener noreferrer">'+esc(s.link[0])+'</a>':'')+(s.show?'<button class="btn" data-show="'+s.show+'">🚕 出示地址</button>':'')+(s.map?mapBtn(s.map):'')+'</div>';}
+    dh+='</div></div>';
+  });
+  dh+='</div></section>';
+});
+document.getElementById('days').innerHTML=dh;
+
+/* ---------- tickets & hotels ---------- */
+var th='<h3>票券狀態</h3>';
+TICKETS.forEach(function(t){th+='<div class="rc"><div class="m"><b>'+esc(t[0])+'</b><span class="muted">'+t[3]+'</span></div><span class="badge '+t[2]+'">'+esc(t[1])+'</span></div>';});
+document.getElementById('ticketList').innerHTML=th;
+var hh='';
+HOTELS.forEach(function(h){
+  hh+='<div class="card"><div class="stop-top"><span class="badge b-stay">住宿</span><span class="muted">'+esc(h.when)+'</span></div><h3>'+esc(h.name)+'</h3>'+
+      '<dl class="kv"><dt>地址</dt><dd>'+esc(h.addr)+'</dd><dt>電話</dt><dd><a href="tel:'+h.tel.replace(/-/g,'')+'">'+esc(h.tel)+'</a></dd><dt>備註</dt><dd>'+esc(h.info)+'</dd></dl>'+
+      '<div class="actions"><button class="btn" data-show="'+h.show+'">🚕 出示地址</button>'+mapBtn(h.q)+'</div></div>';
+});
+document.getElementById('hotelList').innerHTML=hh;
+
+/* ---------- show-card overlay ---------- */
+var overlay=document.getElementById('overlay'),ovContent=document.getElementById('ovContent'),lastFocus=null;
+function openShow(k){if(!SHOW[k])return;lastFocus=document.activeElement;ovContent.innerHTML='<div class="inner">'+SHOW[k]+'</div>';overlay.classList.add('open');document.body.style.overflow='hidden';document.getElementById('ovClose').focus();}
+function closeShow(){overlay.classList.remove('open');document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-show]');if(b){e.preventDefault();openShow(b.getAttribute('data-show'));}});
+document.getElementById('ovClose').addEventListener('click',closeShow);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&overlay.classList.contains('open'))closeShow();});
+
+/* ---------- countdown ---------- */
+(function(){
+  var el=document.getElementById('countdown');
+  var start=Date.UTC(2027,0,10),end=Date.UTC(2027,0,15),t=Date.UTC(+TODAY.slice(0,4),+TODAY.slice(5,7)-1,+TODAY.slice(8,10));
+  var days=Math.round((start-t)/864e5);
+  if(t<start)el.textContent='⏳ 出發倒數 '+days+' 天';
+  else if(t<=end)el.textContent='🧳 旅行第 '+(Math.round((t-start)/864e5)+1)+' 天';
+  else el.textContent='🏠 旅程已結束';
+})();
+
+/* ---------- nav: today link + active state ---------- */
+var navInner=document.getElementById('navInner');
+if(todayDay){
+  var a=navInner.querySelector('a[data-target="'+todayDay.id+'"]');
+  if(a){a.classList.add('today-link');a.textContent='今天 '+todayDay.md;}
+}
+var navLinks=[].slice.call(navInner.querySelectorAll('a'));
+function setActive(id){
+  navLinks.forEach(function(l){
+    var on=l.getAttribute('data-target')===id;
+    if(on&&!l.classList.contains('active')){
+      l.classList.add('active');
+      var left=l.offsetLeft-navInner.clientWidth/2+l.clientWidth/2;
+      navInner.scrollTo?navInner.scrollTo({left:left,behavior:'smooth'}):(navInner.scrollLeft=left);
+    }else if(!on)l.classList.remove('active');
+  });
+}
+var secIds=navLinks.map(function(l){return l.getAttribute('data-target');});
+function onScroll(){
+  var y=window.scrollY+70,cur=secIds[0];
+  secIds.forEach(function(id){var s=document.getElementById(id);if(s&&s.offsetTop<=y)cur=id;});
+  setActive(cur);
+  document.getElementById('toTop').classList.toggle('show',window.scrollY>600);
+}
+var ticking=false;
+window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){onScroll();ticking=false;});}},{passive:true});
+document.getElementById('toTop').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+/* 旅行期間自動跳到今天（網址沒有指定 #區塊時） */
+window.addEventListener('load',function(){
+  onScroll();
+  if(todayDay&&!location.hash){
+    setTimeout(function(){var s=document.getElementById(todayDay.id);if(s)s.scrollIntoView({behavior:'smooth',block:'start'});},300);
+  }
+});
+
+/* ---------- exchange rate ---------- */
+var RATE_KEY='trip2701_rate';
+var rate=store(RATE_KEY); // {v: TWD per 1 JPY, t: ISO, src}
+var jpyEl=document.getElementById('jpy'),twdEl=document.getElementById('twd'),rateInfo=document.getElementById('rateInfo');
+function fmtTime(iso){try{return new Date(iso).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});}catch(e){return iso;}}
+function showRate(extra){
+  if(!rate||!rate.v){rateInfo.innerHTML='<span class="ng-text">尚無匯率</span>：請連上網路按「重新抓取」，或手動輸入匯率。'+(extra?'<br><small>'+esc(extra)+'</small>':'');return;}
+  rateInfo.innerHTML='<div>1 日圓 ≈ <b>'+rate.v.toFixed(4)+'</b> 新台幣</div><div>1,000 日圓 ≈ <b>'+(rate.v*1000).toFixed(1)+'</b> 新台幣</div>'+
+    '<small>'+(rate.src==='manual'?'手動輸入':'自動更新')+'・'+fmtTime(rate.t)+'</small>'+(extra?'<br><small>'+esc(extra)+'</small>':'');
+}
+function calcFromJpy(){if(!rate||!rate.v)return;var v=parseFloat(jpyEl.value);twdEl.value=isNaN(v)?'':(v*rate.v).toFixed(0);}
+function calcFromTwd(){if(!rate||!rate.v)return;var v=parseFloat(twdEl.value);jpyEl.value=isNaN(v)?'':Math.round(v/rate.v);}
+jpyEl.addEventListener('input',calcFromJpy);twdEl.addEventListener('input',calcFromTwd);
+[].forEach.call(document.querySelectorAll('[data-jpy]'),function(b){b.addEventListener('click',function(){jpyEl.value=b.getAttribute('data-jpy');calcFromJpy();});});
+function fetchRate(manualClick){
+  if(!navigator.onLine&&!manualClick){showRate(rate&&rate.v?'目前離線，使用上次儲存的匯率。':'目前離線。');return;}
+  rateInfo.innerHTML='匯率更新中…';
+  var ctrl=('AbortController' in window)?new AbortController():null;
+  var timer=setTimeout(function(){if(ctrl)ctrl.abort();},8000);
+  fetch('https://open.er-api.com/v6/latest/JPY',ctrl?{signal:ctrl.signal,cache:'no-store'}:{cache:'no-store'})
+   .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+   .then(function(j){
+     clearTimeout(timer);
+     if(j.result!=='success'||!j.rates||!j.rates.TWD)throw new Error('資料格式錯誤');
+     rate={v:j.rates.TWD,t:new Date().toISOString(),src:'api'};store(RATE_KEY,rate);showRate();calcFromJpy();
+   })
+   .catch(function(err){clearTimeout(timer);showRate('自動更新失敗（'+(err&&err.name==='AbortError'?'連線逾時':'網路錯誤')+'）'+(rate&&rate.v?'，暫用上次儲存的匯率。':'。'));});
+}
+document.getElementById('rateRefresh').addEventListener('click',function(){fetchRate(true);});
+document.getElementById('rateManualBtn').addEventListener('click',function(){var b=document.getElementById('rateManualBox');b.style.display=b.style.display==='none'?'block':'none';});
+document.getElementById('rateManualSave').addEventListener('click',function(){
+  var v=parseFloat(document.getElementById('rateManual').value);
+  if(!(v>0&&v<10)){alertBox('請輸入合理的匯率，例如 0.21');return;}
+  document.getElementById('rateErr').textContent='';rate={v:v,t:new Date().toISOString(),src:'manual'};store(RATE_KEY,rate);showRate();calcFromJpy();
+  document.getElementById('rateManualBox').style.display='none';
+});
+function alertBox(msg){document.getElementById('rateErr').textContent=msg;}
+showRate();
+/* 每 6 小時以內有抓過就不重抓 */
+if(!rate||rate.src!=='manual'&&(Date.now()-new Date(rate.t).getTime()>6*3600e3))fetchRate(false);
+
+/* ---------- tax calculator ---------- */
+function segVal(id){var b=document.querySelector('#'+id+' button.on');return b?b.getAttribute('data-v'):null;}
+function bindSeg(id,cb){[].forEach.call(document.querySelectorAll('#'+id+' button'),function(b){b.addEventListener('click',function(){
+  [].forEach.call(document.querySelectorAll('#'+id+' button'),function(x){x.classList.remove('on');});b.classList.add('on');if(cb)cb();});});}
+var taxAmt=document.getElementById('taxAmt'),taxResult=document.getElementById('taxResult');
+function calcTax(){
+  var v=parseFloat(taxAmt.value),r=+segVal('taxRate')/100,mode=segVal('taxMode');
+  if(!(v>0)){taxResult.innerHTML='輸入金額後顯示是否達門檻。';return;}
+  var excl=mode==='incl'?v/(1+r):v,incl=mode==='incl'?v:v*(1+r),refund=incl-excl;
+  var ok=excl>=5000-0.5;
+  var twd=rate&&rate.v?'（約 NT$'+Math.round(refund*rate.v).toLocaleString('en-US')+'）':'';
+  taxResult.innerHTML='<div>未稅金額：<b>'+yen(excl)+'</b>　含稅：'+yen(incl)+'</div>'+
+    '<div class="big '+(ok?'ok-text':'ng-text')+'">'+(ok?'✅ 已達門檻':'❌ 未達門檻')+'</div>'+
+    (ok?'<div>預估可退：<b>'+yen(refund)+'</b> '+twd+'</div><small>實際退款可能扣手續費，依各店規定。</small>'
+       :'<div>還差未稅 <b>'+yen(5000-excl)+'</b>（含稅約 '+yen((5000-excl)*(1+r))+'）</div><small>同一店同一天可合併計算。</small>');
+}
+taxAmt.addEventListener('input',calcTax);bindSeg('taxMode',calcTax);bindSeg('taxRate',calcTax);
+
+/* ---------- receipts ---------- */
+var RC_KEY='trip2701_receipts';
+var receipts=store(RC_KEY)||[];
+bindSeg('rcRate');
+function renderRc(){
+  var list=document.getElementById('rcList'),sum=document.getElementById('rcSum');
+  if(!receipts.length){list.innerHTML='<p class="muted">還沒有紀錄。</p>';sum.style.display='none';return;}
+  sum.style.display='block';
+  var groups={};receipts.forEach(function(r){var k=r.store.trim().toLowerCase()+'|'+r.date;groups[k]=(groups[k]||0)+r.amt/(1+r.rate/100);});
+  var h='',total=0,totalOk=0;
+  receipts.forEach(function(r,i){
+    var excl=r.amt/(1+r.rate/100),g=groups[r.store.trim().toLowerCase()+'|'+r.date],ok=g>=5000-0.5,ref=r.amt-excl;
+    total+=r.amt;if(ok)totalOk+=ref;
+    h+='<div class="rc"><div class="m"><b>'+esc(r.store)+'</b><span class="muted">'+r.date.slice(5).replace('-','/')+'・含稅 '+yen(r.amt)+'・'+r.rate+'%</span></div>'+
+       '<span class="badge '+(ok?'b-ok':'b-todo')+'">'+(ok?'達門檻':'未達')+'</span>'+
+       '<button class="btn small" data-del="'+i+'" aria-label="刪除">✕</button></div>';
+  });
+  list.innerHTML=h;
+  sum.innerHTML='共 '+receipts.length+' 筆，含稅合計 <b>'+yen(total)+'</b><br>達門檻預估可退 <b class="ok-text">'+yen(totalOk)+'</b>'+(rate&&rate.v?'（約 NT$'+Math.round(totalOk*rate.v).toLocaleString('en-US')+'）':'');
+}
+document.getElementById('rcAdd').addEventListener('click',function(){
+  var s=document.getElementById('rcStore').value.trim(),a=parseFloat(document.getElementById('rcAmt').value);
+  if(!s){document.getElementById('rcStore').focus();return;}
+  if(!(a>0)){document.getElementById('rcAmt').focus();return;}
+  receipts.push({store:s,date:document.getElementById('rcDate').value,amt:a,rate:+segVal('rcRate')});
+  store(RC_KEY,receipts);document.getElementById('rcAmt').value='';renderRc();
+});
+document.getElementById('rcList').addEventListener('click',function(e){
+  var b=e.target.closest('[data-del]');if(!b)return;
+  if(confirmDel(b)){receipts.splice(+b.getAttribute('data-del'),1);store(RC_KEY,receipts);renderRc();}
+});
+/* 點兩下才刪除，避免誤觸（不使用瀏覽器彈窗） */
+function confirmDel(b){if(b.dataset.armed){clearTimeout(b._t);delete b.dataset.armed;b.style.color='';b.textContent=b._orig;return true;}b._orig=b.textContent;b.dataset.armed='1';b.textContent='確定?';b.style.color='#B91C1C';
+  b._t=setTimeout(function(){if(b.isConnected&&b.dataset.armed){delete b.dataset.armed;b.textContent=b._orig;b.style.color='';}},2500);return false;}
+(function(){var d=document.getElementById('rcDate');if(todayDay)d.value=todayDay.date;})();
+renderRc();
+
+/* ---------- checklist ---------- */
+var CK_KEY='trip2701_checklist';
+var ck=store(CK_KEY)||{};
+function renderCk(){
+  var h='',done=0;
+  CHECK.forEach(function(t,i){var on=!!ck[i];if(on)done++;
+    h+='<label class="check'+(on?' done':'')+'" for="ck'+i+'"><input type="checkbox" id="ck'+i+'" data-i="'+i+'"'+(on?' checked':'')+'><span>'+esc(t)+'</span></label>';});
+  document.getElementById('ckList').innerHTML=h;
+  document.getElementById('ckBar').style.width=(done/CHECK.length*100)+'%';
+  document.getElementById('ckText').textContent='已完成 '+done+' / '+CHECK.length+'（勾選會自動存在這台手機）';
+}
+document.getElementById('ckList').addEventListener('change',function(e){
+  var i=e.target.getAttribute('data-i');if(i===null)return;ck[i]=e.target.checked;store(CK_KEY,ck);renderCk();
+});
+document.getElementById('ckReset').addEventListener('click',function(e){
+  var b=e.currentTarget;if(confirmDel(b)){ck={};store(CK_KEY,ck);renderCk();}
+});
+renderCk();
+
+})();
+</script>
+</body>
+</html>

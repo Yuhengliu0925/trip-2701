@@ -38,8 +38,6 @@ a{color:var(--ink)}
 .top .cd{text-align:right;flex:0 0 auto}
 .top .cd b{display:block;font-family:var(--num);color:var(--amber);font-size:26px;line-height:1;font-weight:700}
 .top .cd span{font-size:12px;color:#C9CED2}
-.beefbar{background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:5px 16px;display:flex;gap:8px;align-items:center}
-.beefbar button{margin-left:auto;background:#fff;color:var(--red);border:0;border-radius:4px;font:inherit;font-size:13px;font-weight:800;padding:0 12px;min-height:34px;cursor:pointer}
 
 /* ---------- 下方分頁 ---------- */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:200;background:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
@@ -269,7 +267,6 @@ textarea{min-height:84px;line-height:1.5;resize:vertical}
     </div>
     <div class="cd" id="countdown"></div>
   </header>
-  <div class="beefbar">全程不吃牛（含牛油、牛高湯）<button data-show="noBeef">出示卡</button></div>
 
   <!-- ===== 行程 ===== -->
   <main id="view-itin" class="view">
@@ -283,9 +280,9 @@ textarea{min-height:84px;line-height:1.5;resize:vertical}
     <div class="mapbox" id="routeMap"></div>
     <div class="legend" id="routeLegend"></div>
     <p class="disc">簡化示意圖，只畫出這趟會經過的車站，位置與距離不照實際比例。路線顏色參考各鐵路公司的代表色。官方路線圖：
-      <a href="https://www.westjr.co.jp/global/tc/" target="_blank" rel="noopener noreferrer">JR 西日本</a>・
-      <a href="https://www.keihan.co.jp/travel/tc/" target="_blank" rel="noopener noreferrer">京阪</a>・
-      <a href="https://subway.osakametro.co.jp/tc/" target="_blank" rel="noopener noreferrer">大阪地鐵</a></p>
+      <a href="https://www.westjr.co.jp/travel-information/tc/plan-your-trip/routes-schedule/" target="_blank" rel="noopener noreferrer">JR 西日本</a>・
+      <a href="https://www.keihan.co.jp/travel/tw/trains/about-keihans-train-lines.html" target="_blank" rel="noopener noreferrer">京阪</a>・
+      <a href="https://subway.osakametro.co.jp/tw/guide/routemap.php" target="_blank" rel="noopener noreferrer">大阪地鐵</a></p>
   </main>
 
   <!-- ===== 工具 ===== -->
@@ -569,7 +566,8 @@ var DAYS=[
    rt:[{l:'tani',st:['天滿橋','谷町四丁目','谷町九丁目','天王寺'],info:'5 站・約 10 分・往八尾南方向'}]},
   {t:'11:45',type:'traffic',title:'JR 關空快速 天王寺 → 臨空城（りんくうタウン）',body:'<p>約 45–50 分鐘，臨空城站是關西機場前一站。</p><div class="callout warn"><b>坐對車廂</b>「關空快速」常與「紀州路快速」連結行駛，途中在日根野分開。請坐<b>標示「關西空港」行</b>的車廂，看月台與車廂上的標示。</div>',map:'りんくうタウン駅',
    rt:[{l:'kanku',st:['天王寺','堺市','日根野','臨空城'],info:'約 45–50 分・日根野會分車，坐「關西空港」行車廂'}]},
-  {t:'12:45',type:'spot',title:'臨空城 Premium Outlet（りんくうプレミアム・アウトレット）',body:'<p>約 250 家店，10:00–20:00（餐廳 11:00–21:00）。臨空城站步行約 6 分鐘。</p><div class="callout"><b>省錢與行李</b><ul><li>到服務台出示護照可領<b>外國旅客優惠券</b>（每本護照 1 冊，多數非餐飲店 5–20% off）。</li><li>Welcome Center 有 <b>TUMOCA Express</b> 行李寄放（2023 年資料：1 件 1 日 ¥800），到了先寄放，現場確認。</li><li>午餐：Seaside 區 3F 美食廳「RINKU DINING」。</li><li>買的東西記得填入「工具 → 退稅」的收據紀錄。</li></ul></div>',map:'りんくうプレミアム・アウトレット'},
+  {t:'12:45',type:'spot',title:'臨空城 Premium Outlet（りんくうプレミアム・アウトレット）',body:'<p>約 250 家店，10:00–20:00（餐廳 11:00–21:00）。臨空城站步行約 6 分鐘。</p><div class="callout"><b>省錢與行李</b><ul><li>到服務台出示護照可領<b>外國旅客優惠券</b>（每本護照 1 冊，多數非餐飲店 5–20% off）。</li><li>Welcome Center 有 <b>TUMOCA Express</b> 行李寄放（2023 年資料：1 件 1 日 ¥800），到了先寄放，現場確認。</li><li>午餐：Seaside 區 3F 美食廳「RINKU DINING」。</li><li>買的東西記得填入「工具 → 退稅」的收據紀錄。</li></ul></div><p class="muted">店舖圖是官網的日文 PDF，可以先存到手機，現場沒網路也能看。</p>',map:'りんくうプレミアム・アウトレット',
+   links:[['店舖圖（PDF）','https://www.premiumoutlets.co.jp/rinku/brands/pdf/rinku.pdf',1],['官網地圖頁（含數位地圖）','https://www.premiumoutlets.co.jp/rinku/brands/floormap.html'],['品牌列表（中文）','https://www.premiumoutlets.co.jp/cht/rinku/brands/']]},
   {t:'17:00',type:'traffic',title:'臨空城站 → 關西機場（1 站）',body:'<p>JR 或南海都可以，約 5–10 分鐘。</p>',map:'りんくうタウン駅',
    rt:[{l:'kanku',st:['臨空城','關西空港'],info:'1 站・約 5 分（JR 或南海皆可）'}]},
   {t:'17:30',type:'traffic',title:'關西機場 T1：先退稅確認，再托運',body:'<div class="callout danger"><b>順序別搞錯</b>1）4F 一般區免稅終端機掃護照（連專用 Wi-Fi）→ 綠燈完成／紅燈去海關檢查處 → 2）AirAsia 櫃台報到托運 → 3）安檢出境。</div>',map:'関西国際空港 第1ターミナル'},
@@ -762,7 +760,7 @@ function dayHtml(d){
        '<div class="tm'+(parseT(s.t)===null?' word':'')+'">'+esc(s.t)+'</div><div class="rail"></div><div class="bd">'+
        '<div class="lbl"><span class="type">'+TYPE[s.type]+'</span>'+(s.badge?'<span class="badge '+s.badge[1]+'">'+esc(s.badge[0])+'</span>':'')+'</div>'+
        '<h3>'+esc(s.title)+'</h3>'+(s.body||'')+(s.rt?routeHtml(s.rt):'');
-    if(s.map||s.show||s.link){h+='<div class="actions">'+(s.link?'<a class="btn solid" href="'+esc(s.link[1])+'" target="_blank" rel="noopener noreferrer">'+esc(s.link[0])+'</a>':'')+(s.show?'<button class="btn" data-show="'+s.show+'">出示地址卡</button>':'')+(s.map?mapBtn(s.map):'')+'</div>';}
+    if(s.map||s.show||s.link||s.links){h+='<div class="actions">'+(s.links||[]).map(function(x){return '<a class="btn'+(x[2]?' solid':'')+'" href="'+esc(x[1])+'" target="_blank" rel="noopener noreferrer">'+esc(x[0])+'</a>';}).join('')+(s.link?'<a class="btn solid" href="'+esc(s.link[1])+'" target="_blank" rel="noopener noreferrer">'+esc(s.link[0])+'</a>':'')+(s.show?'<button class="btn" data-show="'+s.show+'">出示地址卡</button>':'')+(s.map?mapBtn(s.map):'')+'</div>';}
     h+='</div></div>';
   });
   h+='</div>';
